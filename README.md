@@ -1,53 +1,31 @@
 SDEV 148 | Final Project 
 
-# Game Design Documentation - Current Implementation
+# Project Documentation
 
-[Link to GitHub](https://github.com/kschenk10-ivy-tech/SDEV-148_Fall-2026)
-
-
+**Document status:** Last updated on December 20th, 2026.  
 **Engine / language:** Godot 4 / GDScript  
-**Primary platform:** Windows PC (planned target)
+**Primary platform:** Windows PC
 
-## Working title
+> *A cozy, interactive Christmas advent calendar lets the player open one numbered door for each available day in December. Each opened door
+> reveals a festive daily activity or surprise message, supported by
+> playful animations, synthesized chime sounds, and locally saved
+> progress.*
 
-**Cozy Advent Calendar, 2026**
+<p align="center">
+<img src="https://images.unsplash.com/photo-1415604934674-561df9abf539?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=2772&q=80" width="100" height="100" border="10" alt="Vintage-style alarm clock with Roman numerals on its face, set on a surface covered with newspaper, with a blurred background."/>
+<!-- alt text: The user interface displays the Christmas countdown above the 25-day calendar, with snowfall visible throughout the background. -->
+</p>
 
-## Concept statement
 
-A cozy, interactive Christmas advent calendar lets the player open one numbered door for each available day in December. Each opened door reveals a festive daily activity or surprise message, supported by playful animations, synthesized chime sounds, and locally saved progress.
+The user interface is designed to remain simple and accessible, allowing players to immediately understand which calendar days are available. The snowfall effect adds movement and atmosphere while maintaining the calendar as the primary visual focus.
 
-## Player experience and game POV
 
-The player experiences the game from a fixed, front-facing 2D interface. The calendar is the main screen: a heading communicates the Christmas countdown, and a grid of 25 numbered buttons represents the days from December 1 through December 25. The player chooses an available door with the mouse. A locked door gives tactile feedback but cannot be opened; an available door pops, displays its daily surprise in a dialog, and changes to an opened visual state. The intended feelings are anticipation, curiosity, comfort, and holiday cheer. The experience is deliberately simple and low-pressure, with no player character, movement, combat, or fail state.
+## Player Experience & Game POV
 
-## Genre(s)
+*The intention is for the player to feel curiosity, comfort, and holiday cheer, so the gameplay is deliberately simple and low-pressure, with no player character, movement, combat, or fail state.*
 
-**Casual interactive experience / cozy seasonal game.** The focus is on date-based discovery and small festive rewards rather than challenge, competition, or complex progression.
+The player experiences the game from a fixed, front-facing 2D interface. The calendar is the main screen: the heading displays the Christmas countdown, and a grid of 25 numbered buttons represents the days from December 1 through December 25. The player chooses an available door with the mouse. A locked door gives tactile feedback but cannot be opened; an available door pops, displays its daily surprise in a dialog, and changes to an opened visual state.
 
-## Visual / audio style
-
-The current interface uses four rounded, flat button styles to communicate door state:
-
-- **Locked:** dark charcoal background, darker border, and muted blue-gray text.
-- **Available but unopened:** deep red background with a gold border and white text.
-- **Today's door:** green background with a thicker gold border and white text.
-- **Opened:** deep navy background with a slate border and gold text; a star marks the opened state.
-
-Button labels show the day number and, depending on state, a lock, gift, or star symbol. The title displays a Christmas countdown during December 1–25, shows “Merry Christmas!” on December 25, and otherwise displays “Christmas Advent Calendar.”
-
-Audio is generated in GDScript at runtime rather than loaded from external sound files. Three short WAV chimes are synthesized from sine-wave tones: a bright ascending sequence for the first opening, a shorter higher-pitched sequence for reopening, and a low two-note sound for locked doors. The script also uses short tween animations: an available door scales up and settles back, while a locked door shakes side to side. The current script does not implement hover effects, ambient music, falling snow, particle effects, paper textures, or a physical door-opening animation.
-
-## Platform(s) and primary technology
-
-The project is implemented in Godot using GDScript and the Control-based UI system. The supplied script extends `Control` and expects the following scene nodes:
-
-- `VBoxContainer/DayGrid` - a `GridContainer` that receives the 25 day buttons at runtime.
-- `VBoxContainer/TitleLabel` - a `Label` for the countdown or calendar title.
-- `VBoxContainer/SurprisePopup` - an `AcceptDialog` that displays the selected day's message.
-- `AudioStreamPlayer` - plays the generated sound effects.
-- A `timer` node/reference - used to call `_check_date` periodically (see implementation note below).
-
-The day buttons are created dynamically in `_ready()`; they are not pre-authored reusable door scenes. The script uses Godot's `Time`, `ConfigFile`, `AudioStreamWAV`, `StyleBoxFlat`, and `Tween` APIs.
 
 ## Interactivity
 
@@ -61,9 +39,131 @@ The player uses the mouse to select a numbered button in the calendar grid.
 6. On the first opening, the game plays the opening chime, records the day as opened, saves progress, and changes the button to its star-marked opened style.
 7. On later clicks of that already-opened door, the game plays the shorter reopening chime and displays the same message again.
 
-## Internal structure
 
-### Scene dependencies
+## Core loops
+
+**Primary interaction loop:** inspect the calendar → choose a door → receive locked feedback or open an available door → read the surprise message → return to the calendar → choose another available door. The short animation and distinct sound for each outcome make the simple click interaction feel responsive.
+
+**Daily progression loop:** return on a later December date → newly eligible doors become available → open their surprises → save progress → gradually complete the 25-day calendar. Year-specific saving preserves the current year's discoveries while allowing a fresh calendar in a later year.
+
+
+## Internal Structure
+
+This project is implemented in Godot using GDScript and the Control-based UI system. The script: `main.gd` extends `Control` and expects the following scene nodes:
+
+- `VBoxContainer/DayGrid` — a `GridContainer` that receives the 25 day buttons at runtime.
+- `VBoxContainer/TitleLabel` — a `Label` for the countdown or calendar title.
+- `VBoxContainer/SurprisePopup` — an `AcceptDialog` that displays the selected day's message.
+- `AudioStreamPlayer` — plays the generated sound effects.
+- A `timer` node/reference — used to call `_check_date` periodically (see implementation note below).
+
+The day buttons are created dynamically in `_ready()`; they are not pre-authored reusable door scenes. The script uses Godot's `Time`, `ConfigFile`, `AudioStreamWAV`, `StyleBoxFlat`, and `Tween` APIs.
+
+Audio is generated in GDScript at runtime rather than loaded from external sound files. Three short WAV chimes are synthesized from sine-wave tones: a bright ascending sequence for the first opening, a shorter higher-pitched sequence for reopening, and a low two-note sound for locked doors. The script also uses short tween animations: an available door scales up and settles back, while a locked door shakes side to side. 
+
+
+| **Code** | **Location** |
+|---|---|
+| **Folder** | `scripts` |
+| **File** | `main.gd` |
+
+The `main.gd` script is responsible for:
+
+- Accessing the calendar grid and countdown heading.
+- Retrieving the computer's current system date.
+- Calculating the number of days remaining until Christmas.
+- Generating all 25 calendar buttons dynamically.
+- Determining which calendar days are unlocked.
+- Disabling buttons for future dates.
+- Connecting unlocked buttons to their corresponding click events.
+- Displaying the appropriate holiday surprise message.
+- Updating the button's appearance after it has been opened.
+
+
+The current iteration does not implement a hover interaction or a separate close-and-return flow beyond the standard dismissal behavior of `AcceptDialog`. It also does not reveal an image, launch a mini-game, or animate a physical flap as the original proposale had planned. These are all features planned for the second version.
+
+
+## Main Scene Structure
+The main scene uses a `Control` node as its root.
+
+The children of the `Main` node are organized in the following order:
+
+1. `ColorRect` - Provides the midnight-blue background.
+2. `CPUParticles2D` - Generates the continuously falling snow.
+3. `VBoxContainer` - Organizes the countdown heading and calendar grid.
+4. `SurprisePopup` - Displays the holiday surprise messages when a calendar day is selected.
+The `SurprisePopup` node is hidden by default in the scene tree and becomes visible when a calendar button is selected.
+
+The `VBoxContainer` contains the following interface elements:
+
+- `TitleLabel` - Displays the Christmas countdown or Christmas greeting.
+- `DayGrid` - A `GridContainer` that holds the 25 dynamically generated calendar buttons.
+
+The snowfall particle system is positioned behind the calendar interface so that the snow remains visible without obstructing the interactive elements.
+
+
+
+## Environmental Snow Particle System
+
+An additional atmospheric feature was implemented in Version 1.0.0: a continuously animated falling snow effect.
+
+A `CPUParticles2D` node was added to the main scene to generate falling snowflakes behind the calendar interface.
+
+The particle system uses a 2D physics-based effect to simulate gentle snowfall throughout the application.
+
+### Particle Configuration
+The particle system operates continuously while the application is running, providing a subtle winter atmosphere without interfering with the calendar buttons or their functionality.
+
+
+#### Physics and Particle Settings
+
+| **Property** | **Configuration** |
+|---|---|
+| **Node** | `CPUParticles2D` |
+| **Effect** | Continuous falling snow |
+| **Positioning** | Behind the calendar grid |
+| **Particle Appearance** | Varied small and large snowflakes |
+| **Animation** | Continuous downward movement |
+
+**Gravity: `X = 0`, `Y = 45`**
+   *To create a gentle downward falling motion without horizontal gravitational movement.*
+
+**Initial Velocity: `Min = 10`, `Max = 30`**
+   *The randomized initial velocity produces variation in the movement of individual snowflakes.*
+
+**Scale Amount: `Min = 2.0`, `Max = 5.0`**
+   *The randomized particle scale creates a mixture of smaller and larger snowflakes, adding visual depth to the snowfall.*
+
+
+| **Property** | **Value** |
+|---|---:|
+| Gravity X | 0 |
+| Gravity Y | 45 |
+| Initial Velocity Min | 10 |
+| Initial Velocity Max | 30 |
+| Scale Amount Min | 2.0 |
+| Scale Amount Max | 5.0 |
+
+
+### Surprise Message System
+
+The script contains an array of 25 predefined holiday messages.
+
+When an unlocked calendar button is pressed, the script retrieves the corresponding message and displays it using the `AcceptDialog` popup.
+
+
+### Date-Based Unlocking
+
+The application retrieves the current date using Godot's `Time.get_datetime_dict_from_system()` function.
+
+The calendar checks whether the current month is December and whether the current day is greater than or equal to the selected calendar day.
+
+This allows calendar doors to unlock automatically as December progresses.
+
+A demonstration/testing option is also included in the script through two commented-out date override variables. These can be temporarily enabled to simulate a specific December date during development.
+
+
+## Scene dependencies
 
 | Node / reference | Expected type | Responsibility |
 |---|---|---|
@@ -73,7 +173,7 @@ The player uses the mouse to select a numbered button in the calendar grid.
 | `$AudioStreamPlayer` | `AudioStreamPlayer` | Plays opening, reopening, and locked-door sounds. |
 | `timer` | Expected timer reference | Calls `_check_date` through its `timeout` signal. It must be declared and present/assigned in the scene for the supplied code to compile and run. |
 
-### Data and state
+## Data and state
 
 | Variable / constant | Purpose |
 |---|---|
@@ -85,33 +185,52 @@ The player uses the mouse to select a numbered button in the calendar grid.
 | `sfx_open`, `sfx_reopen`, `sfx_locked` | Runtime-generated `AudioStream` values for the three interaction sounds. |
 | `surprises` | Array of 25 strings, one daily activity/message for each calendar day. |
 
-### Main functions and behavior
 
-- `_ready()` creates the button styles and sounds, loads saved progress, creates 25 buttons, connects each button to `_on_day_pressed(day_number)`, connects the timer timeout to `_check_date()`, and performs an initial date check.
-- `_create_door_styles()` and `_make_box()` create the four rounded button styles.
-- `_apply_button_theme()` applies normal, hover, and pressed style overrides and text colors. The hover override is a slightly lightened version when hover is allowed; this is visual button-state styling, not a dedicated hover gameplay effect.
-- `_build_festive_sounds()` and `_generate_chime()` synthesize short 16-bit, 22,050 Hz WAV audio streams from sine waves.
-- `_play_sfx()` assigns a generated stream to the audio player and plays it.
-- `_check_date()` reads the system month and day, updates the title, and refreshes each button's label and style according to unlock and opened status.
-- `_animate_unlock_pop()` scales an unlocked button up and back down using a tween.
-- `_animate_locked_shake()` briefly rotates a locked button left and right using a tween.
-- `_on_day_pressed()` checks whether the selected day is unlocked, plays the appropriate animation and sound, displays the message, and updates/saves first-time openings.
-- `_save_progress()` stores the current year and the keys of `opened_days` in a `ConfigFile`.
-- `_load_progress()` restores opened days only when the saved year matches the current system year.
+### Visual Presentation
 
-### Save behavior
+The current application interface features:
 
-Progress is saved locally to `user://advent_save.cfg`. The save data contains the current year and the list of opened day numbers. When the game starts, saved openings are restored only if the stored year matches the current year; otherwise, the in-memory opened-day dictionary remains empty. Reopening a door does not create a new save entry.
+- A decorative Christmas countdown heading.
+- A dark midnight-blue background.
+- A five-column, five-row calendar layout.
+- Numbered calendar buttons.
+- Visual indicators for locked and opened days.
+- Continuously falling snow behind the calendar.
+- A festive, high-contrast visual design.
 
-## Core loops
 
-**Primary interaction loop:** inspect the calendar → choose a door → receive locked feedback or open an available door → read the surprise message → return to the calendar → choose another available door. The short animation and distinct sound for each outcome make the simple click interaction feel responsive.
+## Original Project Vision
+The long-term vision is to create a cozy, interactive Christmas Advent calendar that recreates the anticipation and nostalgia of opening a traditional Advent calendar. The original project concept and development pitch remain part of the documentation.
 
-**Daily progression loop:** return on a later December date → newly eligible doors become available → open their surprises → save progress → gradually complete the 25-day calendar. Year-specific saving preserves the current year's discoveries while allowing a fresh calendar in a later year.
 
-## Implementation notes and known limitations
+Future development possibilities include:
 
-- **Unlock rule:** The current rule unlocks days only during December. It does not treat dates after December 25 as unlocked, and it does not provide a test/demo override.
-- **Scope alignment:** The design documentation now describes the implemented 25-day calendar rather than the earlier proposed image/mini-game system.
-- **Visual/audio scope:** The script includes button styling, two tween animations, and three generated sound effects. Other previously proposed atmospheric effects and hover sounds are not present in this script.
+- Individual illustrated holiday rewards.
+- Animated calendar door-opening effects.
+- More detailed visual feedback when hovering over calendar buttons.
+- Holiday sound effects and ambient winter audio.
+- A persistent save system for opened calendar days.
+- Expanded visual presentation of discovered surprises.
+- Additional festive particle and lighting effects.
 
+The original project pitch, player experience, genre, game world fiction, objectives, progression, interactivity, internal structure, and core gameplay loops remain the foundation of the project's design.
+
+
+
+## Version History
+
+| **Version** | **Development Updates** |
+|---|---|
+| **1.0.0** | Implemented the functional 25-day Advent calendar, dynamic Christmas countdown, date-based unlocking, holiday surprise popup system, opened-day indicators, midnight-blue background, and continuously animated `CPUParticles2D` snowfall effect. |
+
+The Version 1.0.0 implementation establishes the functional foundation of the game.
+
+Some features described in the original proposal [Link to M05: Writing Assignment - Project Pitch](https://github.com/kschenk10-ivy-tech/SDEV-148_Fall-2026/blob/f7faf72b880a12401630b297fddf620396468e1713d5c5ac21adc176716170df/M05-Writing-Assignment-Project-Pitch/SDEV-148-M05-Assignment-Project%20Pitch.pdf) are not yet part of the current implementation.
+
+
+
+## Resources, Research, and Notes
+
+- [Official Godot Engine documentation (4.3 branch, deprecated)](https://docs.godotengine.org/en/4.3/)
+- [Download Godot 4.3 (stable)](https://godotengine.org/download/archive/4.3-stable/)
+- *(Link to Issues I've had while making the project and the solutions that worked for me)*
