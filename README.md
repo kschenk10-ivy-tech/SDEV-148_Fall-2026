@@ -12,10 +12,9 @@ SDEV 148 | Final Project
 > progress.*
 
 <p align="center">
-<img src="https://images.unsplash.com/photo-1415604934674-561df9abf539?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=2772&q=80" width="100" height="100" border="10" alt="Vintage-style alarm clock with Roman numerals on its face, set on a surface covered with newspaper, with a blurred background."/>
-<!-- alt text: The user interface displays the Christmas countdown above the 25-day calendar, with snowfall visible throughout the background. -->
+<img src="https://github.com/kschenk10-ivy-tech/SDEV-148_Fall-2026/blob/main/Screenshots/working-version-01.png?raw=true" width="auto" height="400" border="0" alt="The game's user interface displays the Christmas countdown above the 25-day calendar, with snowfall visible throughout the background."/>
 </p>
-
+<br>
 
 The user interface is designed to remain simple and accessible, allowing players to immediately understand which calendar days are available. The snowfall effect adds movement and atmosphere while maintaining the calendar as the primary visual focus.
 
