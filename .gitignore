@@ -1,0 +1,38 @@
+# Godot 4+ specific ignores
+.godot/
+.nomedia
+
+# Godot 4.2+ specific ignores
+~*.dll
+
+# Godot 3.x & general ignores
+.import/
+export.cfg
+export_credentials.cfg
+*.tmp
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono / C# specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+.vs/
+*.user
+*.suo
+
+# Exported builds (uncomment or adjust to match your build folder)
+# build/
+# exports/
+*.exe
+# *.pck
+
+# Android build template (if installed inside the project)
+# android/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
