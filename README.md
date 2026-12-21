@@ -1,5 +1,13 @@
 SDEV 148 | Final Project 
 
+## Play the Game
+
+👉 **[Download for Windows (v2.0.0)](https://github.com/kschenk10-ivy-tech/SDEV-148_Fall-2026/releases/download/godot/countdown-to-christmas.exe)**
+
+### How to Run
+1. Download and extract the `.zip` file.
+2. Double-click `MyGame.exe` to play.
+*(Note: If Windows SmartScreen appears, click **More info** -> **Run anyway**.)*
 # Project Documentation
 
 **Document status:** Last updated on December 20th, 2026.  
