@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3 uid="uid://cbt2enn6hskvy"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_6sqdf"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6sqdf")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0509804, 0.0823529, 0.133333, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(400, 20)
+amount = 120
+lifetime = 8.0
+preprocess = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(600, 10)
+gravity = Vector2(0, 45)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_amount_min = 0.2
+scale_amount_max = 5.0
+hue_variation_min = 0.5
+hue_variation_max = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Countdown to Christmas"
+horizontal_alignment = 1
+
+[node name="DayGrid" type="GridContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 5
+
+[node name="SurprisePopup" type="AcceptDialog" parent="."]
+dialog_text = "Daily Surprise!"
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

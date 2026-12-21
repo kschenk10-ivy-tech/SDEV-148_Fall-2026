@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjb3t3vurp04c"]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_84sod"]
+
+[node name="Door" type="TextureButton"]
+script = ExtResource("1_84sod")
