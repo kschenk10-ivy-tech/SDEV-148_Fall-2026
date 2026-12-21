@@ -4,6 +4,11 @@ SDEV 148 | Final Project
 
 👉 **[Download for Windows (v2.0.0)](https://github.com/kschenk10-ivy-tech/SDEV-148_Fall-2026/releases/download/godot/countdown-to-christmas.exe)**
 
+<p align="center">
+    <img width="auto" height="300" src="https://media.githubusercontent.com/media/kschenk10-ivy-tech/SDEV-148_Fall-2026/main/screenshots/Capture.PNG">
+  <img width="auto" height="300" src="https://github.com/kschenk10-ivy-tech/SDEV-148_Fall-2026/blob/main/screenshots/countdown-to-christmas-screenshot-01.PNG?raw=true">
+</p>
+
 ### How to Run
 1. Download and extract the `.zip` file.
 2. Double-click `MyGame.exe` to play.
@@ -20,9 +25,14 @@ SDEV 148 | Final Project
 > progress.*
 
 <p align="center">
+  <img width="auto" height="400" src="https://github.com/kschenk10-ivy-tech/SDEV-148_Fall-2026/blob/main/screenshots/finalCapture.PNG?raw=true">
+</p>
+<!--
+<p align="center">
 <img src="https://github.com/kschenk10-ivy-tech/SDEV-148_Fall-2026/blob/main/Screenshots/working-version-01.png?raw=true" width="auto" height="400" border="0" alt="The game's user interface displays the Christmas countdown above the 25-day calendar, with snowfall visible throughout the background."/>
 </p>
 <br>
+-->
 
 The user interface is designed to remain simple and accessible, allowing players to immediately understand which calendar days are available. The snowfall effect adds movement and atmosphere while maintaining the calendar as the primary visual focus.
 
